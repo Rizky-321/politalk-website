@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Politalk - Forum Mahasiswa Polibatam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #f8faff;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #e2e8f0;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body class="text-slate-800">
+    <!-- Navbar -->
+    <nav
+      class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-blue-100 shadow-sm"
+    >
+      <div
+        class="max-w-[95rem] mx-auto px-4 min-h-16 py-3 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-8">
+          <a href="feed.html" class="hover:opacity-80 transition">
+            <h1 class="text-2xl font-extrabold text-blue-700 tracking-tighter">
+              POLITALK
+            </h1>
+          </a>
+          <div
+            class="hidden md:flex items-center gap-4 text-[11px] font-bold text-slate-500"
+          >
+            <a href="#" class="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg"
+              >Home</a
+            >
+            <a href="#" class="px-3 py-1.5 hover:bg-slate-50 rounded-lg"
+              >Kategori</a
+            >
+            <a href="#" class="px-3 py-1.5 hover:bg-slate-50 rounded-lg">PBL</a>
+            <a href="#" class="px-3 py-1.5 hover:bg-slate-50 rounded-lg"
+              >Organisasi</a
+            >
+          </div>
+        </div>
+
+        <!-- Navbar Kanan -->
+        <div
+          id="nav-profile-section"
+          class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition"
+        >
+          <div class="text-right hidden sm:block">
+            <p id="nav-fullname" class="text-xs font-bold text-slate-800">
+              Rizky Andrian Purba
+            </p>
+            <p id="nav-nim" class="text-[10px] text-blue-600 font-semibold">
+              4332411021
+            </p>
+          </div>
+          <div
+            class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold shadow-md"
+          >
+            RA
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div
+      class="max-w-[95rem] mx-auto px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)_19rem] gap-6 mt-6 pb-12"
+    >
+      <!-- Sidebar Kiri -->
+      <aside class="hidden lg:block space-y-5">
+        <div
+          id="sidebar-profile-card"
+          class="bg-white rounded-3xl p-5 border border-blue-50 shadow-sm relative overflow-hidden text-center cursor-pointer hover:bg-slate-50 transition"
+        >
+          <div class="absolute top-0 left-0 w-full h-12 bg-blue-600"></div>
+          <div class="relative pt-4">
+            <div
+              class="w-16 h-16 bg-white p-1 rounded-2xl shadow-sm mx-auto mb-3"
+            >
+              <div
+                class="w-full h-full bg-slate-100 rounded-xl flex items-center justify-center text-xl"
+              >
+                👤
+              </div>
+            </div>
+            <h3 id="profile-name-left" class="font-bold text-slate-800 text-sm">
+              Rizky
+            </h3>
+            <p id="user-bio" class="text-[10px] text-slate-400 font-bold mb-4">
+              Mahasiswa Polibatam
+            </p>
+            <div
+              class="grid grid-cols-2 gap-4 w-full border-t border-slate-50 pt-4"
+            >
+              <div>
+                <p
+                  id="user-post-count"
+                  class="text-xs font-extrabold text-blue-600"
+                >
+                  0
+                </p>
+                <p class="text-[8px] text-slate-400 font-bold uppercase">
+                  Diskusi
+                </p>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-blue-600">Polibatam</p>
+                <p class="text-[8px] text-slate-400 font-bold uppercase">
+                  Kampus
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organisasi -->
+        <div class="bg-white rounded-3xl p-5 border border-blue-50 shadow-sm">
+          <p
+            class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest mb-4"
+          >
+            Organisasi Polibatam
+          </p>
+          <div class="space-y-3">
+            <div
+              class="flex items-center gap-3 p-2 bg-blue-50 rounded-xl border border-blue-100"
+            >
+              <span class="text-[9px] font-extrabold text-blue-600 w-6"
+                >BEM</span
+              >
+              <span class="text-[11px] font-bold text-slate-700"
+                >BEM Polibatam</span
+              >
+            </div>
+            <div
+              class="flex items-center gap-3 p-2 hover:bg-slate-50 rounded-xl transition cursor-pointer"
+            >
+              <span
+                class="text-[9px] font-extrabold text-slate-400 w-6 uppercase"
+                >IF</span
+              >
+              <span class="text-[11px] font-bold text-slate-600"
+                >HMIF (Informatika)</span
+              >
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Feed Section -->
+      <main class="space-y-5">
+        <!-- Input Trigger Modal -->
+        <div
+          class="bg-white p-4 rounded-3xl border border-blue-100 shadow-sm cursor-pointer hover:border-blue-300 transition"
+          onclick="openModal()"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white"
+            >
+              💬
+            </div>
+            <div
+              class="flex-1 bg-slate-50 rounded-xl px-4 py-2.5 text-sm text-slate-400"
+            >
+              Share info seputar Polibatam...
+            </div>
+          </div>
+        </div>
+        <div id="posts-wrapper" class="space-y-5"></div>
+      </main>
+
+      <!-- Sidebar Kanan -->
+      <aside class="hidden lg:block space-y-6">
+        <div class="bg-white rounded-3xl p-5 border border-blue-50 shadow-sm">
+          <p
+            class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4"
+          >
+            Trending di Kampus
+          </p>
+          <div
+            class="p-2.5 bg-blue-50 rounded-xl font-bold text-blue-700 text-[11px] border border-blue-100"
+          >
+            #PBL2026
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- MODAL POSTING (DITAMBAHKAN) -->
+    <div
+      id="createPostModal"
+      class="fixed inset-0 z-[60] hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white w-full max-w-lg rounded-[2.5rem] p-8 shadow-2xl relative"
+      >
+        <button
+          onclick="closeModal()"
+          class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 font-bold text-xl"
+        >
+          &times;
+        </button>
+        <h3 class="text-xl font-extrabold text-slate-800 mb-6">
+          Buat Diskusi Baru
+        </h3>
+        <div class="space-y-4">
+          <input
+            id="post-title"
+            type="text"
+            placeholder="Judul diskusi..."
+            class="w-full bg-slate-50 rounded-2xl px-5 py-4 text-sm outline-none border border-transparent focus:border-blue-200 transition"
+          />
+          <textarea
+            id="post-content"
+            rows="4"
+            placeholder="Apa yang ingin kamu bahas?"
+            class="w-full bg-slate-50 rounded-2xl px-5 py-4 text-sm outline-none border border-transparent focus:border-blue-200 transition resize-none"
+          ></textarea>
+          <div
+            class="bg-blue-50 p-4 rounded-2xl border border-dashed border-blue-200"
+          >
+            <p class="text-[10px] font-bold text-blue-600 uppercase mb-2">
+              Tambah Gambar (Opsional)
+            </p>
+            <input
+              type="file"
+              id="post-image"
+              accept="image/*"
+              class="text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700"
+            />
+          </div>
+          <button
+            onclick="submitPost()"
+            class="w-full bg-blue-600 text-white font-bold py-4 rounded-2xl hover:bg-blue-700 shadow-lg shadow-blue-200 transition"
+          >
+            Posting Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const toProfile = () => {
+          window.location.href = "profile.html";
+        };
+        const navProfile = document.getElementById("nav-profile-section");
+        if (navProfile) navProfile.onclick = toProfile;
+        const sidebarProfile = document.getElementById("sidebar-profile-card");
+        if (sidebarProfile) sidebarProfile.onclick = toProfile;
+
+        const userActive = JSON.parse(localStorage.getItem("userActive")) || {
+          fullname: "Rizky Andrian Purba",
+          nim: "4332411021",
+        };
+
+        if (document.getElementById("profile-name-left")) {
+          document.getElementById("profile-name-left").textContent =
+            userActive.fullname.split(" ")[0];
+        }
+        if (document.getElementById("user-bio")) {
+          document.getElementById("user-bio").textContent =
+            `Mahasiswa - ${userActive.nim}`;
+        }
+        if (document.getElementById("nav-fullname")) {
+          document.getElementById("nav-fullname").textContent =
+            userActive.fullname;
+        }
+        if (document.getElementById("nav-nim")) {
+          document.getElementById("nav-nim").textContent = userActive.nim;
+        }
+      });
+
+      function openModal() {
+        const modal = document.getElementById("createPostModal");
+        if (modal) modal.classList.remove("hidden");
+      }
+      function closeModal() {
+        const modal = document.getElementById("createPostModal");
+        if (modal) modal.classList.add("hidden");
+      }
+    </script>
+  </body>
+</html>
